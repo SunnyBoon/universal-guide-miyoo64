@@ -52,11 +52,21 @@ def main(path):
         if not groups.is_file(): fail('groups is not a regular file')
         memberships = set()
         with groups.open(encoding='utf-8', newline='') as group_file:
-            for row in csv.reader(group_file, delimiter='\t', quoting=csv.QUOTE_NONE):
-                if not row or row[0].startswith('#') or (len(row)==1 and not row[0]): continue
-                if len(row)!=2 or row[0] not in seen or row[1] not in ('merlow','shop','koopa_koot','quizmo') or tuple(row) in memberships:
-                    fail('invalid or duplicate group membership')
-                memberships.add(tuple(row))
+            group_rows = list(csv.reader(group_file, delimiter='\t', quoting=csv.QUOTE_NONE))
+        definitions = {}
+        for row in group_rows:
+            if row and row[0] == '#group':
+                if (len(row)!=3 or not safe.fullmatch(row[1]) or len(row[1].encode())>=64
+                        or not row[2] or len(row[2].encode())>=128 or row[1] in definitions
+                        or len(definitions)>=31):
+                    fail('invalid or duplicate group definition')
+                definitions[row[1]] = row[2]
+        allowed = set(definitions) if definitions else {'merlow','shop','koopa_koot','quizmo'}
+        for row in group_rows:
+            if not row or row[0].startswith('#') or (len(row)==1 and not row[0]): continue
+            if len(row)!=2 or row[0] not in seen or row[1] not in allowed or tuple(row) in memberships:
+                fail('invalid or duplicate group membership')
+            memberships.add(tuple(row))
     for lang in ('en', 'fr', 'es'):
         translation = p / ('translations-' + lang + '.tsv')
         if translation.is_symlink(): fail('translation must not be a symlink')
