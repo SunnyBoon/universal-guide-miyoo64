@@ -1,3 +1,3 @@
 # OoT PAL image converter
 
-Source from the M2.1 converter reference. It checks the expected PAL ROM SHA-256 before deriving optional images; no ROM or derived image is stored here. The M3.6b packaged converter binary has a different hash from the preserved M2.1 binary; equivalence of the source-built converter to the M3.6b packaged binary remains to be verified before an integrated test candidate is approved. Never overwrite existing images automatically.
+Source from the M3 converter reference. It checks the expected PAL ROM SHA-256 before deriving optional images; no ROM or derived image is stored here. An ARM/QEMU comparison using the canonical PAL ROM confirmed that `heart-tile.bmp`, `skulltula-tile.bmp` and `world-map.bmp` match byte for byte the M3.6b packaged converter output. Existing images are not replaced. Converter binary reproducibility itself has not been established.
