@@ -252,12 +252,28 @@ static int publish_missing(const char *candidate,const char *target) {
     fprintf(stderr,"Sicherer Austausch nicht verfügbar: link=%s; renameat2 fehlt beim Build.\n",strerror(link_error));return 13;
 #endif
 }
+/* The caller selects the common resource root. No legacy path is accessed. */
+static int guide_paths(char *recipe,size_t rsize,char *images,size_t isize) {
+    const char *base=getenv("GUIDE_RESOURCE_ROOT");
+    char canonical[PATH_MAX], directory[PATH_MAX]; struct stat st; int n;
+    if(!base || base[0]!='/' || !realpath(base,canonical) || strcmp(base,canonical))return 0;
+    n=snprintf(directory,sizeof directory,"%s/guides",base);
+    if(n<0 || (size_t)n>=sizeof directory || lstat(directory,&st) || !S_ISDIR(st.st_mode))return 0;
+    n=snprintf(directory,sizeof directory,"%s/guides/PaperMarioPAL",base);
+    if(n<0 || (size_t)n>=sizeof directory || lstat(directory,&st) || !S_ISDIR(st.st_mode))return 0;
+    n=snprintf(directory,sizeof directory,"%s/guides/PaperMarioPAL/standard",base);
+    if(n<0 || (size_t)n>=sizeof directory || lstat(directory,&st) || !S_ISDIR(st.st_mode))return 0;
+    n=snprintf(recipe,rsize,"%s/guide_pal_badge_recipe.json",directory);
+    if(n<0 || (size_t)n>=rsize)return 0;
+    n=snprintf(images,isize,"%s/images",directory);
+    return n>=0 && (size_t)n<isize;
+}
 static int batch(const char *recipe,const char *rompath,const char *directory,int central){
     asset a[72];char root[PATH_MAX],path[PATH_MAX+256],priv[PATH_MAX+16],stage[PATH_MAX+32],staged[PATH_MAX+48];
     unsigned char raster[512],pal[32],bmp[78054];int i,pending=0,custom=0,status=0,fd,staged_count=0;
     struct stat st;FILE *rom=NULL;
     if(!load_assets(recipe,a)){fputs("Ungültiges Asset-Rezept.\n",stderr);return 7;}
-    if(!realpath(directory,root) || (central ? strcmp(root,"/mnt/SDCARD/App/UniversalGuide/PaperMarioPAL/standard/images") != 0 : strncmp(root,"/tmp/",5) != 0) || snprintf(priv,sizeof(priv),"%s/private",root)>=(int)sizeof(priv))return 6;
+    if(!realpath(directory,root) || (central ? strcmp(root,directory) != 0 : strncmp(root,"/tmp/",5) != 0) || snprintf(priv,sizeof(priv),"%s/private",root)>=(int)sizeof(priv))return 6;
     if(!lstat(priv,&st)&&(!S_ISDIR(st.st_mode)||S_ISLNK(st.st_mode)))return 6;
     for(i=0;i<72;i++){
         unsigned char *bytes;FILE *in;long len;
@@ -324,14 +340,14 @@ int main(int argc,char **argv) {
     FILE *rom; int status;
     if(argc==2 && !strcmp(argv[1],"--protocol-paper-mario-pal-v1")) return 0;
     if(argc==2 && !strcmp(argv[1],"--check-central-recipe")) {
-        const char *recipe="/mnt/SDCARD/App/UniversalGuide/PaperMarioPAL/standard/guide_pal_badge_recipe.json";
-        return central_recipe_supported(recipe)?0:7;
+        char recipe[PATH_MAX],images[PATH_MAX];
+        return guide_paths(recipe,sizeof recipe,images,sizeof images) && central_recipe_supported(recipe)?0:7;
     }
     if(argc==5 && !strcmp(argv[1],"--batch")) return batch(argv[2],argv[3],argv[4],0);
     if(argc==3 && !strcmp(argv[1],"--central")) {
-        const char *root="/mnt/SDCARD/App/UniversalGuide/PaperMarioPAL/standard/images";
-        const char *recipe="/mnt/SDCARD/App/UniversalGuide/PaperMarioPAL/standard/guide_pal_badge_recipe.json";
-        int lockfd=open(root,O_RDONLY|O_DIRECTORY|O_NOFOLLOW);int result;
+        char root[PATH_MAX],recipe[PATH_MAX]; int lockfd,result;
+        if(!guide_paths(recipe,sizeof recipe,root,sizeof root))return 6;
+        lockfd=open(root,O_RDONLY|O_DIRECTORY|O_NOFOLLOW);
         if(lockfd<0){fputs("Guide-Bildverzeichnis fehlt oder ist ungültig.\n",stderr);return 6;}
         if(flock(lockfd,LOCK_EX|LOCK_NB)){close(lockfd);fputs("Konvertierung läuft bereits.\n",stderr);return 12;}
         if(!central_recipe_supported(recipe)){close(lockfd);fputs("Nicht unterstütztes Bildrezept.\n",stderr);return 7;}

@@ -7,3 +7,7 @@ From this directory, run `make` inside the existing `pm64hh:decomp` image with i
 The tool supports `--protocol-paper-mario-pal-v1`, `--check-central-recipe` and `--central <rom-path>`. The latter targets only the existing central Paper Mario standard guide and validates its exact recipe. Existing valid images are retained; optional ROM images remain outside the guide ZIP. It is not a generic converter for other games. Before installing over an existing central tool, compare versions and hashes, preserve the existing file, and verify compatibility; do not overwrite it silently. The ROM is never included in either package.
 
 The original repository's licence text is preserved separately in `tools/LICENSE.miyoo64`. Its stated scope applies; the precise rights and provenance of the converter and guide data require review before publication.
+
+## Configurable Universal Guide root
+
+The current converter uses `GUIDE_RESOURCE_ROOT` to locate `guides/PaperMarioPAL/standard`, verifies the same pinned recipe, and retains existing valid images. The caller must set an absolute canonical resource root. Both productive and isolated installations use this protocol; the old published binary retains its historical fixed path and cannot be substituted. Build the updated source for the test resource package; do not overwrite an existing converter automatically.
