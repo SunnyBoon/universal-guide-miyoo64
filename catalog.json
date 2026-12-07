@@ -5,13 +5,25 @@
       "id": "paper-mario-pal-standard",
       "name": "Paper Mario PAL – Standardguide",
       "port": "paper-mario-pal",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "package_format": 1,
-      "url": "https://github.com/SunnyBoon/universal-guide-miyoo64/releases/download/v0.1.0/paper-mario-pal-standard-0.1.0.zip",
+      "url": "https://github.com/SunnyBoon/universal-guide-miyoo64/releases/download/v0.2.0/paper-mario-pal-standard-0.2.0.zip",
       "size": 72887,
       "sha256": "af0960f557909808c791a3e095c23a0cc126b79b7525dd4ed788749f3aeacd5e",
       "availability": "available",
       "optional_converter": "paper-mario-pal-converter"
+    },
+    {
+      "id": "ocarina-of-time-pal-standard",
+      "name": "Ocarina of Time PAL – Standardguide",
+      "port": "ocarina-of-time-pal",
+      "package_format": 1,
+      "availability": "available",
+      "version": "0.2.0",
+      "url": "https://github.com/SunnyBoon/universal-guide-miyoo64/releases/download/v0.2.0/ocarina-of-time-pal-standard-0.2.0.zip",
+      "size": 50123,
+      "sha256": "0d11a971b1d4b0261f2cb588a71db04c706cec965bef0bf65787cc59fff06cf7",
+      "optional_converter": "ocarina-of-time-pal-converter"
     }
   ],
   "tools": [
@@ -19,14 +31,27 @@
       "id": "paper-mario-pal-converter",
       "name": "Paper Mario PAL ROM image converter",
       "port": "paper-mario-pal",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "protocol": "paper-mario-pal-v1",
       "compatible_package_format": 1,
       "recipe_sha256": "813c55f8d96dbfd1af0d69f7f0f7e933126bbe12f344bca834cd1464b90e7715",
-      "binary_sha256": "9381a62521cfe46a76d4597a8b4e8637de2c67278aaa2ac2887475e4106fcabb",
-      "url": "https://github.com/SunnyBoon/universal-guide-miyoo64/releases/download/v0.1.0/paper-mario-pal-converter-0.1.0-arm32.zip",
-      "size": 15701,
-      "sha256": "472681835d5bb64fd0d2751fc0476d4b98a376dd2e351af9d37ab88dd0ba8d1e",
+      "binary_sha256": "808fccdc9edf36f21b5f5a4d56d68e228d6642ea9658fa0e58c65411bd968bda",
+      "url": "https://github.com/SunnyBoon/universal-guide-miyoo64/releases/download/v0.2.0/paper-mario-pal-converter-0.2.0-arm32.zip",
+      "size": 12417,
+      "sha256": "ad452eccba4c3c072d8588619f55577ad7383756b1d822032c4e4119d4102a44",
+      "availability": "available"
+    },
+    {
+      "id": "ocarina-of-time-pal-converter",
+      "name": "Ocarina of Time PAL image converter",
+      "port": "ocarina-of-time-pal",
+      "version": "0.2.0",
+      "protocol": "oot-pal-rom-output-v1",
+      "compatible_package_format": 1,
+      "binary_sha256": "2daa9b1988f13ea3c6b21ab9f895a05128c96f83a4ca93110bd7a1a9bc57f081",
+      "url": "https://github.com/SunnyBoon/universal-guide-miyoo64/releases/download/v0.2.0/ocarina-of-time-pal-converter-0.2.0-arm32.zip",
+      "size": 4736,
+      "sha256": "8de8748aed66988bbf95d9894dc394760d3c4d2d7241705bb1166efdb134d77c",
       "availability": "available"
     }
   ]

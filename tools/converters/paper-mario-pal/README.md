@@ -1,6 +1,6 @@
 # Paper Mario PAL ROM-image converter
 
-`guide_pal_rom_native.c` is byte-for-byte copied from Paper Mario G3.12 commit `228b138569c4c19f72a4283223987ce0309b2029`. That source produced the central tool tested on Miyoo with build `6FC183A2`. Source SHA-256: `7ad62d47f6a204ddcc5fab03dbc5c6e23c52f07984c49fb5911bfa29cb74bfa1`. The hardware-tested tool's SHA-256 is `9381a62521cfe46a76d4597a8b4e8637de2c67278aaa2ac2887475e4106fcabb`.
+The historical G3.12 source had SHA-256 `7ad62d47f6a204ddcc5fab03dbc5c6e23c52f07984c49fb5911bfa29cb74bfa1`. The current source adds the configurable common root and has SHA-256 `3fb975292ad67989d943b2c92e73a52ebc7f70d408a2c6a19bf1cefab7d5022b`. The binary from the validated FinalTest resource archive has SHA-256 `808fccdc9edf36f21b5f5a4d56d68e228d6642ea9658fa0e58c65411bd968bda`; the older fixed-path binary is different.
 
 From this directory, run `make` inside the existing `pm64hh:decomp` image with its `/opt/miyoomini-toolchain` mounted or present. Override `OUT` to direct the result to a separate build directory. The established flags include `-ffp-contract=off`; no OpenSSL is used. The tool requires ARM hard-float `libc.so.6` and `libm.so.6` and the applicable loader from the target system.
 

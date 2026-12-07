@@ -1,40 +1,33 @@
-# Universal Guide packages for Miyoo64
+# UniversalGuide for Miyoo64
 
-The `SunnyBoon/universal-guide-miyoo64` repository provides guide data and an optional port-specific converter. The first package is the existing Paper Mario PAL standard guide: 256 stable IDs, German base text, EN/FR/ES overlays, hints, group assignments, image references and the validated PAL image recipe. Guide text and IDs were copied from G3.12 without editorial changes. `standard/manifest.ini` is packaging metadata; G3.11 treats its standard package specially and enables its existing PAL adapter.
+This repository prepares guide data for Paper Mario PAL and Ocarina of Time PAL. The integrated engine and its port adapters live in the Miyoo64 engine repository; the guide archives are data, not game builds. The hardware-confirmed data contains 256 Paper Mario entries (241 automatically recognized) and 136 OoT entries (127 automatically recognized). Manual and automatic progress coexist. Paper Mario has German base text and EN/FR/ES overlays, with intentionally empty overlay fields falling back to the base; OoT has German base text and EN/FR overlays. IDs, hints and groups are preserved. Hardware confirmation does not imply a complete editorial review.
 
-The archive does not include ROMs, original or ROM-derived images, game binaries, saves or the native converter. The separately installed PAL converter remains under `App/UniversalGuide/tools/PaperMarioPAL/`; missing guide images remain optional. The standard package belongs under `App/UniversalGuide/PaperMarioPAL/standard/`.
+## Shared resource root and installation
 
-## Catalog and package
+The production root is `/mnt/SDCARD/UniversalGuide/`. The isolated `UniversalGuideFinalTest` root remains separate. Install the compatible engine builds for each port separately. The shared resource archive supplies one font and CA bundle under `fonts/` and `catalog/`; install these files only if absent, and retain existing user files. Create `guides/PaperMarioPAL/`, `guides/OcarinaOfTimePAL/`, `settings/`, `progress/`, `tools/PaperMarioPAL/`, `tools/OcarinaOfTimePAL/` and `icons/` as needed. Settings and progress are port-specific and must never be replaced by an archive. Close the game while installing or updating.
 
-`catalog.json` uses `format_version: 1`. Each entry declares `id`, `name`, `port`, `version`, `package_format`, `url`, byte `size` and `sha256`. `availability: available` denotes the public `v0.1.0` release assets. The public catalog is available at `https://raw.githubusercontent.com/SunnyBoon/universal-guide-miyoo64/main/catalog.json`. The SHA-256 binds the catalog entry to one archive; it does **not** authenticate the catalog itself. Catalog authenticity and trusted distribution are unresolved.
+Install guides through the appropriate port's online guide selector. The engine filters catalog entries by port, verifies size and SHA-256, validates archives and updates catalog-managed guides while preserving generated images. It refuses to overwrite an existing `standard` directory without its online ownership marker: retain and back it up and explicitly resolve that conflict before installing. There is no automatic migration. The shared resource archive contains no guides, settings or progress; copying it does not provision offline guides. Do not blindly overwrite existing shared files.
 
-Create a deterministic archive with Python 3:
+`catalog.json` is the proposed v0.2.0 catalog. Its URLs target release assets that do **not** exist yet. Publish all matching assets before publishing the catalog. The engine fetches the catalog over HTTPS using the shared CA; it does not keep a persistent catalog copy. Offline catalog updates are unavailable. Hashes check consistency with the catalog, not its authenticity independently of HTTPS and catalog control.
 
-```
-python3 tools/build_package.py dist/paper-mario-pal-standard-0.1.0.zip
+## Optional image converters
+
+Each converter is packaged separately under `tools/PaperMarioPAL/` or `tools/OcarinaOfTimePAL/` relative to the common root. Paper Mario uses `GUIDE_RESOURCE_ROOT`, a pinned guide recipe and its own protocol. OoT accepts a verified PAL ROM path and existing output directory, requires `sha256sum`, and retains existing images. OoT's current engine still uses its app-local converter and symbol map; its output remains app-local. Generated images and ROMs are never distributed here. Guide use does not require images.
+
+**Online installation of either converter is not implemented by the current engine.** The current Paper Mario installer only checks a preinstalled tool; OoT has no equivalent downloader and currently resolves its converter from the app. Do not claim online converter installation until the engine work and tests described in [release notes](RELEASE-PREPARATION-0.2.0.md) are completed. Existing working converters and generated images must be retained.
+
+## Build and verification
+
+Python 3 builds deterministic guide archives from the tracked data; output must not already exist. For OoT the builder inserts the tracked group file into `standard/`.
+
+```sh
+python3 tools/build_package.py dist/paper-mario-pal-standard-0.2.0.zip
+python3 tools/build_package.py --port ocarina-of-time-pal dist/ocarina-of-time-pal-standard-0.2.0.zip
 python3 tools/test_distribution.py
 ```
 
-The builder validates the guide and refuses unexpected files. Archive entry order, timestamp and permissions are fixed. Byte-for-byte reproducibility has been checked with the current Python/zlib environment; compression output across differing zlib versions is not guaranteed. The output path must not already exist.
+`tools/package_converter.py` packages a validated ARM binary with `--port paper-mario-pal` or `--port ocarina-of-time-pal`. `tools/package_resources.py` takes the validated FinalTest resource ZIP and an output path; it selects only the font, CA and their notices. Compression reproducibility depends on the Python/zlib version. `tools/install_host.py` is an isolated Paper Mario host prototype, not a device installer.
 
-## Host-only download prototype
+## Provenance and rights
 
-`tools/install_host.py` reads a local catalog or the public catalog over HTTPS, downloads via HTTPS, checks size and SHA-256, rejects unsafe/unexpected ZIP entries, validates the staged package, checks the image-recipe hash and swaps the standard directory with rollback. Existing regular files in `images/` are carried across; symlinks and unknown non-image files cause a safe abort. It does not write progress, save or filter files. Cooperative locking does not protect against unrelated processes modifying files concurrently; close the game and do not run other installers. Interrupted transactions may leave a clearly named backup for inspection.
-
-**This prototype intentionally installs only beneath an existing directory under the host temporary directory. It is not a Miyoo installer.** For a local test, build the archive and pass a `file:` URL under `/tmp` with `--local-test --test-url`; `tools/test_distribution.py` exercises that path automatically. The public catalog and release assets do not require authentication. No GitHub token is needed on the Miyoo.
-
-## Rights and publication
-
-No licence is assigned here to the guide text, local game names or ROM-derived data. Resolve rights and provenance before publishing. The copied upstream licence text in `tools/LICENSE.miyoo64` retains its original limited scope; it is not a blanket licence for guide content or third-party material. The local Paper Mario history includes private game images: do not publish it or reuse it as the new repository's history. This repository has its own separate history.
-
-## Optional PAL image converter
-
-The optional Paper Mario PAL image converter is distributed separately from the guide. Its exact G3.12 source, Makefile, provenance and target requirements are documented in `tools/converters/paper-mario-pal/README.md`. The converter's version is separate from the guide version; `paper-mario-pal-v1` is a port-specific protocol, while the guide's package format is version 1. The guide remains usable without a converter or images.
-
-Using the existing `pm64hh:decomp` image, build the converter with the Makefile and the Miyoo ARM toolchain, then run:
-
-```
-python3 tools/package_converter.py PATH/TO/guide-pal-rom-converter dist/paper-mario-pal-converter-0.1.0-arm32.zip
-```
-
-This creates exactly `App/UniversalGuide/tools/PaperMarioPAL/guide-pal-rom-converter` in the ZIP. The packager validates ELF32 ARM EABI5 hard-float and the expected libc/libm dependencies. Before any later installation or update, inspect and back up a pre-existing central converter; do not overwrite it automatically. Both catalog URLs point to the public `v0.1.0` release. `tools/install_host.py` currently handles only the guide data package, not converter deployment.
+The guide data and converter sources derive from the existing validated Paper Mario and OoT development references; see their READMEs and the historical readiness report. The shared font and CA bundle and their notices are copied from the validated resource archive. The DejaVu and CA notices accompany those files; the CA notice describes the bundle's packaging and does not by itself establish rights for every certificate. `tools/LICENSE.miyoo64` has its original scope and does not license all guide text, names, converters, or third-party content. Publication rights and provenance for guide content and converters remain unresolved and must be cleared before release. No ROMs, ROM-derived images, saves or game binaries are included in these artifacts.
