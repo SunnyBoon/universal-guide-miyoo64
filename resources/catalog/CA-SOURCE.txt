@@ -1,0 +1,10 @@
+Mozilla CA certificate store, PEM conversion by curl, dated 2026-12-03.
+Copyright: Mozilla Contributors (original certdata copyright 1994-2000 Netscape Communications Corporation).
+License: Mozilla Public License 2.0, complete text in MPL-2.0.txt.
+Bundle: https://curl.se/ca/cacert-2026-12-03.pem
+Published checksum: https://curl.se/ca/cacert-2026-12-03.pem.sha256
+SHA-256: e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12
+Source certificate data: https://raw.githubusercontent.com/mozilla-firefox/firefox/refs/heads/release/security/nss/lib/ckfw/builtins/certdata.txt
+Source data SHA-256 recorded by curl conversion: 6d177e33ab54b338edfee24dc3868585833636716a320a725137ab4a15927292
+Conversion information and caveat on Mozilla name constraints: https://curl.se/docs/caextract.html
+Mozilla copyright attribution: https://bugzilla.mozilla.org/show_bug.cgi?id=850003
