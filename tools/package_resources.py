@@ -12,6 +12,8 @@ p.add_argument('output', type=Path)
 a = p.parse_args()
 with ZipFile(a.validated_zip) as source:
     files = {name: source.read('UniversalGuideFinalTest/' + name) for name in FILES}
+files['LICENSE'] = (Path(__file__).resolve().parents[1] / 'LICENSE').read_bytes()
+files['catalog/GPL-2.txt'] = Path('/usr/share/common-licenses/GPL-2').read_bytes()
 with ZipFile(a.output, 'x', ZIP_DEFLATED, compresslevel=9) as out:
     for name, data in sorted(files.items()):
         info = ZipInfo('UniversalGuide/' + name, (1980, 1, 1, 0, 0, 0))

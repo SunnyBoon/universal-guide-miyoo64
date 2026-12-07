@@ -35,3 +35,5 @@ The guide data and converter sources derive from the existing validated Paper Ma
 ## Project licence
 
 The project owner confirms that the guide texts, hints, translations, guide data and groups, both converters and the distribution tools are project work and are offered under the [MIT licence](LICENSE). This does not grant rights to game content or third-party components; their notices and terms remain applicable. The existing device archive contract rejects extra licence files, so the MIT notice must accompany the release separately; it is not present inside the four guide and converter ZIPs. See [release preparation](RELEASE-PREPARATION-0.2.0.md).
+
+The shared resource package is required for normal installation. It includes `UniversalGuide/LICENSE`; install shared files only when absent so user state is retained. Separately downloaded guide and converter ZIPs must also be accompanied by the complete MIT `LICENSE` file, supplied as a separate release asset and linked in the release notes. The existing ZIP validators do not accept extra files in those archives. See `RELEASE-PREPARATION-0.2.0.md` for release and HTTPS test instructions.

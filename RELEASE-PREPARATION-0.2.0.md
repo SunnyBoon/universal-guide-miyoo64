@@ -19,3 +19,17 @@ After rights and required notices are settled, release exact verified assets fir
 ## Lizenzstand nach Bestätigung des Projektinhabers
 
 Die eigenen Guide-Daten, Übersetzungen, Konverter und Tools sind gemäß Bestätigung des Projektinhabers unter `LICENSE` (MIT) gestellt; die Bestätigungen und die Rezept- und CA-Befunde stehen in `PROVENANCE-0.2.0.md`. Frühere Aussagen oben über ungeklärte Urheberschaft eigener Texte und Konverter sind dadurch überholt. Die MIT-Datei ist noch nicht in den vier Guide- und Konverterarchiven enthalten: der bestehende Geräteextraktor würde zusätzliche Dateien ablehnen. Die rechtlich ausreichende Beigabe bei Verteilung der einzelnen Archive ist vor Veröffentlichung verbindlich festzulegen. Das CA-Bundle bleibt unverändert; die aus den vorhandenen Debian-/Mozilla-Hinweisen folgenden konkreten Pflichten sind nicht vollständig nachgewiesen. Der echte HTTPS-Hardwaretest bleibt offen.
+
+## Release procedure, after explicit owner approval
+
+Run in the data repository with `gh` authenticated and the remote verified. This is a plan only; none of these commands was run. The separate `LICENSE` asset and release text accompany each individual guide/converter download. Ensure recipients also install the shared resource ZIP, without overwriting existing state.
+
+```sh
+git tag v0.2.0
+git push origin refs/tags/v0.2.0
+gh release create v0.2.0 dist/paper-mario-pal-standard-0.2.0.zip dist/ocarina-of-time-pal-standard-0.2.0.zip dist/paper-mario-pal-converter-0.2.0-arm32.zip dist/ocarina-of-time-pal-converter-0.2.0-arm32.zip dist/universal-guide-resources-0.2.0-final.zip LICENSE --title 'UniversalGuide v0.2.0' --notes 'Each guide and converter download is accompanied by the complete MIT LICENSE asset. Install the shared resources package; third-party notices are included there.'
+```
+
+Download all six assets from their actual release URLs and compare byte counts and SHA-256 with the local files and `catalog.json`; do not publish the catalog until every comparison passes. Then publish the reviewed branch (`git push origin main`) and fetch `https://raw.githubusercontent.com/SunnyBoon/universal-guide-miyoo64/main/catalog.json` over HTTPS to verify the exact published metadata. The resource ZIP is not a catalog entry. Preserve existing settings, progress, guides and images during installation; copy missing shared files only.
+
+For hardware, use the two `*HTTPSTest.zip` candidates in Experimental `.release-artifacts/guide-converter-0.2.0/`, with shared `UniversalGuideFinalTest` resources. Back up existing test data and set aside existing test converters and generated images to exercise first installation. Start each app, open the guide, use SELECT then Y, check the installed port-specific converter and generated images, and repeat to check reuse. Test guide catalog download and update for each port; compare progress/settings before and after. Confirm Wi-Fi, clock, CA validation, failure on network errors and actual HTTPS downloads. These candidates use the public catalog; they cannot perform this test until the assets and catalog are available. No hardware installation has been performed.
