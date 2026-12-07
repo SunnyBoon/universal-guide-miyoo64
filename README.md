@@ -31,3 +31,7 @@ python3 tools/test_distribution.py
 ## Provenance and rights
 
 The guide data and converter sources derive from the existing validated Paper Mario and OoT development references. OoT records Zelda Central source URLs for its entries; Paper Mario editorial evidence records an HTML reference as well as decomp-based checks. These references do not establish text ownership or a publication grant. The shared DejaVu font and its Bitstream Vera notice, and the CA bundle and its Debian/Mozilla notices, come from the validated resource archive. `tools/LICENSE.miyoo64` applies to the upstream project’s own port code, not automatically to guide text, converters, game material or every file here. See [provenance and rights assessment](PROVENANCE-0.2.0.md) for the evidence and owner decisions still needed. The five artifacts contain no ROMs or generated game images.
+
+## Project licence
+
+The project owner confirms that the guide texts, hints, translations, guide data and groups, both converters and the distribution tools are project work and are offered under the [MIT licence](LICENSE). This does not grant rights to game content or third-party components; their notices and terms remain applicable. The existing device archive contract rejects extra licence files, so the MIT notice must accompany the release separately; it is not present inside the four guide and converter ZIPs. See [release preparation](RELEASE-PREPARATION-0.2.0.md).
